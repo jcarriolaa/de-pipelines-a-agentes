@@ -6,7 +6,7 @@ diagnóstico por **correo**. Tú revisas y decides.
 
 ![Arquitectura](arquitectura-agentcore.svg)
 
-**Tiempo:** ~1 hora la primera vez. **Costo medido:** ~$0.20–0.30 por diagnóstico (Claude Sonnet 4.6
+**Tiempo:** ~1 hora la primera vez. **Costo medido:** ~$0.19–0.39 por incidente (Claude Sonnet 4.6
 en Bedrock); la infraestructura en reposo cuesta centavos al día.
 
 ---
@@ -154,7 +154,7 @@ Vas a ver al agente:
 4. Editar el contrato y el código, agregar tests y correr `pytest`.
 5. Si intenta algo fuera de su lista, verás **DENEGADO**: es el guardrail funcionando.
 
-**Lo que medimos:** del FAILED al correo, **~70–90 segundos**; 7–14 turnos; **$0.19–0.28**.
+**Lo que medimos:** del FAILED al correo, **~55–103 segundos**; 7–16 turnos; **$0.19–0.39** (detalle en [MEDICIONES](MEDICIONES.md)).
 
 Después:
 

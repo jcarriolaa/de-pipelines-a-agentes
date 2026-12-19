@@ -184,9 +184,15 @@ def prepare_repo(branch: str) -> Path | None:
     if REPO_SOURCE_DIR:
         subprocess.run(["git", "clone", "--quiet", "--depth", "1", f"file://{REPO_SOURCE_DIR}", str(repo)], check=True)
     else:
-        url = f"https://x-access-token:{github_token()}@github.com/{GITHUB_REPO}.git"
-        subprocess.run(["git", "clone", "--quiet", "--depth", "1", url, str(repo)], check=True,
-                       capture_output=True)
+        token = github_token()
+        url = f"https://x-access-token:{token}@github.com/{GITHUB_REPO}.git"
+        # Sin check=True: CalledProcessError incluye el comando completo (la URL con
+        # el token) y diagnose() lo loguea. Se levanta un error propio sin la URL.
+        out = subprocess.run(["git", "clone", "--quiet", "--depth", "1", url, str(repo)],
+                             capture_output=True, text=True)
+        if out.returncode != 0:
+            detail = out.stderr.replace(token, "***").strip()[:300]
+            raise RuntimeError(f"git clone falló: {detail}")
         # El token no se queda en .git/config: el agente puede leer archivos.
         git(repo, "remote", "set-url", "origin", f"https://github.com/{GITHUB_REPO}.git")
     git(repo, "checkout", "--quiet", "-b", branch)
