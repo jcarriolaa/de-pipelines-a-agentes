@@ -6,7 +6,14 @@ Demo de la charla **"De pipelines a agentes: Data Engineering autónomo con Clau
 Este repo contiene el **contrato de datos y la validación** del pipeline de la demo, en su versión
 mínima. Es el código sobre el que el agente de monitoreo propone arreglos como *draft PR*.
 
+> **Alcance.** Es una demo real, no un caso de producción de un cliente. El pipeline `evtpipe-dev` que el agente
+> vigila **no está en este repo**: aquí están el agente, su infraestructura, el contrato y una réplica mínima de la
+> validación. Sin el pipeline puedes probar el contrato, los tests y el agente en seco (`make dry-run`). Para
+> apuntarlo a tu propio pipeline, mira [Adaptarlo a tu pipeline](docs/ADAPTAR.md). Es material de referencia, sin
+> mantenimiento activo.
+
 > 📘 **¿Quieres montarlo tú?** Sigue la [guía paso a paso](docs/GUIA-PASO-A-PASO.md).
+> 🏗️ **¿Cómo funciona?** [Arquitectura](docs/ARQUITECTURA.md) · [Mediciones](docs/MEDICIONES.md).
 
 ## La historia
 
@@ -20,6 +27,9 @@ El CRM renombra customer_id → customerId  (un cambio upstream, sin avisar)
 ```
 
 El agente propone; tú decides.
+
+**Costo:** $0.19 por un diagnóstico y $0.26–0.39 con draft PR (medido). Al terminar, `make destroy` borra la
+infraestructura del agente y conviene revocar el token de GitHub.
 
 ## Qué hay aquí
 
