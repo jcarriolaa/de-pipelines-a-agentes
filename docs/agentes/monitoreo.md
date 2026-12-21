@@ -52,6 +52,6 @@ Después, el **runtime** (código determinístico, no el modelo) valida el diff,
 
 | | |
 |---|---|
-| Falla → correo | 70–103 s |
+| Falla → correo | 55 s a ~2 min |
 | Turnos | 7–16 |
 | Costo por incidente | $0.19 (solo diagnóstico) · $0.26–0.39 (con draft PR) |

@@ -12,7 +12,7 @@ El costo sale del campo `total_cost_usd` que devuelve el SDK. No incluye infraes
 | 5 | 00:06 | 72 s | 70 s | 14 | $0.26 | Draft PR #3, el agente corrió `pytest` (5/5) |
 | En vivo | 12:28 | 55 s | 53.5 s | 14 | $0.26 | Draft PR #4, 0 denegaciones |
 
-- Tiempo típico de la falla al correo: ~1.5 minutos (55–103 s).
+- Tiempo típico de la falla al correo: ~1.5 minutos (de 55 s a ~2 min).
 - Costo por incidente: $0.19 solo diagnóstico; $0.26–0.39 con draft PR.
 - No se midió el costo de infraestructura por día.
 
